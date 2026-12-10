@@ -1,104 +1,164 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
-import { PERSONAL_INFO } from '../data/portfolioData';
+import { Menu, Sparkles, X } from 'lucide-react';
+import { motion } from 'motion/react';
+import { PROFILE } from '../data/portfolioData';
+
+const NAV_ITEMS = [
+  { id: 'about', label: 'About', href: '#about' },
+  { id: 'projects', label: 'Projects', href: '#projects' },
+  { id: 'achievements', label: 'Achievements', href: '#achievements' },
+  { id: 'skills', label: 'Skills', href: '#skills' },
+  { id: 'contact', label: 'Contact', href: '#contact' },
+];
 
 export const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeId, setActiveId] = useState('about');
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 18);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const navLinks = [
-    { name: 'Projects', href: '#projects' },
-    { name: 'About', href: '#about' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Milestones', href: '#milestones' },
-    { name: 'Contact', href: '#contact' },
-  ];
+  useEffect(() => {
+    const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
+      (el): el is HTMLElement => Boolean(el)
+    );
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target?.id) {
+          setActiveId(visible[0].target.id);
+        }
+      },
+      {
+        rootMargin: '-25% 0px -55% 0px',
+        threshold: [0.1, 0.35, 0.6],
+      }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+    return () => observer.disconnect();
+  }, []);
+
+  const handleConnectClick = () => {
+    setMobileOpen(false);
+    const contactEl = document.getElementById('contact');
+    if (contactEl) {
+      contactEl.scrollIntoView({ behavior: 'smooth' });
+      setActiveId('contact');
+    }
+  };
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+      className={`sticky top-0 z-40 transition-all duration-300 ${
         scrolled
-          ? 'glass-scrim border-b border-[#E2DDD4] py-3.5 shadow-[0_2px_12px_rgba(15,23,42,0.04)]'
-          : 'bg-transparent py-5'
+          ? 'cream-header-glass border-b border-[#F0E2CC] shadow-[0_6px_26px_-8px_rgba(107,20,38,0.1)]'
+          : 'bg-[#FFFDF7]/80 backdrop-blur-lg border-b border-[#F0E2CC]/75'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between gap-8">
-        {/* Zone 1: Brand wordmark (single text element) */}
+      <div className="max-w-6xl mx-auto px-6 sm:px-8 h-16 flex items-center justify-between gap-8">
+        {/* Zone 1: Brand Mark */}
         <a
-          href="#"
-          className="group flex items-center gap-2 text-lg sm:text-xl font-serif font-medium tracking-tight text-[#0F172A] whitespace-nowrap shrink-0"
+          href="#about"
+          onClick={() => setActiveId('about')}
+          className="font-serif text-2xl sm:text-[26px] font-semibold tracking-tight text-[#1E0A0E] hover:text-[#6B1426] transition-colors whitespace-nowrap shrink-0"
         >
-          <span>{PERSONAL_INFO.name}</span>
-          <span className="text-xs font-mono text-[#8A9A86] font-normal tracking-wider opacity-70 group-hover:opacity-100 transition-opacity">
-            [AI/DS]
-          </span>
+          {PROFILE.name}
         </a>
 
-        {/* Zone 2: Navigation links (single-line, subtle hover underline) */}
-        <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#64748B]">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className="relative py-1 text-[#45474C] hover:text-[#0F172A] transition-colors whitespace-nowrap shrink-0 group"
-            >
-              <span>{link.name}</span>
-              <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-[#1E293B] transition-all duration-200 group-hover:w-full" />
-            </a>
-          ))}
+        {/* Zone 2: Smooth-Scrolling Links with Active Rich Burgundy Underline */}
+        <nav
+          aria-label="Primary Navigation"
+          className="hidden md:flex items-center gap-7 text-sm font-medium text-[#4A3F42]"
+        >
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeId === item.id;
+            return (
+              <a
+                key={item.id}
+                href={item.href}
+                onClick={() => setActiveId(item.id)}
+                className={`relative py-2 transition-colors whitespace-nowrap shrink-0 ${
+                  isActive ? 'text-[#6B1426] font-semibold' : 'hover:text-[#1E0A0E]'
+                }`}
+              >
+                <span>{item.label}</span>
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-burgundy-underline"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className="absolute left-0 right-0 -bottom-[1px] h-[2.5px] rounded-full bg-gradient-to-r from-[#6B1426] to-[#8A1B32]"
+                  />
+                )}
+              </a>
+            );
+          })}
         </nav>
 
-        {/* Zone 3: 1 primary action */}
-        <div className="hidden sm:flex items-center gap-3 shrink-0">
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-[#FAF7F2] bg-[#1E293B] rounded-lg hover:bg-[#0F172A] transition-all duration-200 shadow-[0_2px_8px_rgba(30,41,59,0.12)] hover:shadow-[0_4px_16px_rgba(30,41,59,0.2)] hover:-translate-y-0.5 whitespace-nowrap shrink-0"
+        {/* Zone 3: Rich Burgundy Connect CTA Pill */}
+        <div className="hidden md:flex items-center shrink-0">
+          <button
+            type="button"
+            onClick={handleConnectClick}
+            className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-xs font-semibold tracking-wide text-[#FFFDF7] bg-[#6B1426] hover:bg-[#8A1B32] shadow-[0_4px_16px_rgba(107,20,38,0.22)] hover:shadow-[0_6px_22px_rgba(138,27,50,0.3)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer whitespace-nowrap shrink-0"
           >
-            <span>Get in Touch</span>
-            <ArrowUpRight className="w-3.5 h-3.5 opacity-80" />
-          </a>
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Connect</span>
+          </button>
         </div>
 
-        {/* Mobile menu toggle */}
+        {/* Mobile Toggle */}
         <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2 text-[#1E293B] hover:text-[#0F172A] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#64748B]/20"
-          aria-label="Toggle Navigation Menu"
+          type="button"
+          onClick={() => setMobileOpen(!mobileOpen)}
+          className="md:hidden p-2 rounded-lg text-[#1E0A0E] hover:bg-[#FCECEE] transition-colors cursor-pointer"
+          aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={mobileOpen}
         >
-          {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </div>
 
-      {/* Mobile drawer */}
-      {mobileMenuOpen && (
-        <div className="md:hidden glass-scrim border-b border-[#E2DDD4] px-6 py-5 shadow-lg">
-          <div className="flex flex-col gap-4">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-base font-medium text-[#1E293B] hover:text-[#0F172A] py-1 border-b border-[#E2DDD4]/40"
-              >
-                {link.name}
-              </a>
-            ))}
-            <a
-              href="#contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="mt-2 text-center py-2.5 px-4 text-sm font-medium text-[#FAF7F2] bg-[#1E293B] rounded-lg"
+      {/* Mobile Drawer */}
+      {mobileOpen && (
+        <div className="md:hidden cream-header-glass border-b border-[#F0E2CC] px-6 py-5">
+          <nav className="flex flex-col gap-2.5">
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeId === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={item.href}
+                  onClick={() => {
+                    setActiveId(item.id);
+                    setMobileOpen(false);
+                  }}
+                  className={`py-2 px-3 rounded-lg text-sm font-medium transition-colors ${
+                    isActive
+                      ? 'bg-[#FCECEE] text-[#6B1426] font-semibold'
+                      : 'text-[#1E0A0E] hover:bg-[#FFF5E1]/70'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
+            <button
+              type="button"
+              onClick={handleConnectClick}
+              className="mt-2 w-full py-2.5 px-4 text-xs font-semibold tracking-wide text-[#FFFDF7] bg-[#6B1426] hover:bg-[#8A1B32] rounded-full cursor-pointer"
             >
-              Get in Touch
-            </a>
-          </div>
+              Connect
+            </button>
+          </nav>
         </div>
       )}
     </header>

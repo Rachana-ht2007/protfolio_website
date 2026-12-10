@@ -1,52 +1,46 @@
-export type ProjectCategory = 'all' | 'fullstack' | 'aiml' | 'lowlevel';
+export type ProjectDomain = 'all' | 'ai-ml' | 'fullstack' | 'c-systems';
 
-export interface ProjectArchitecture {
-  client: string;
-  server: string;
-  database: string;
-  dataFlow: string[];
-  keyChallenges: string;
-}
+export type ProjectVisualKey =
+  | 'biocite-rag'
+  | 'skillextractor-3d'
+  | 'satquery-ai'
+  | 'assignment-system'
+  | 'stillwater'
+  | 'ipl-booking'
+  | 'movie-booking'
+  | 'bmw-showcase'
+  | 'developer-portfolio'
+  | 'graphics-editor-c';
 
-export interface Project {
+export interface ProjectItem {
   id: string;
+  number: string;
   title: string;
-  tagline: string;
-  category: ProjectCategory;
-  categoryLabel: string;
-  recognition?: string;
+  domain: Exclude<ProjectDomain, 'all'>;
+  domainLabel: string;
   summary: string;
-  fullDescription: string;
-  technologies: string[];
-  image: string;
+  stack: string[];
+  buildFlow: string[];
   githubUrl: string;
   liveUrl?: string;
-  demoType: 'satquery' | 'assignment' | 'bmw' | 'booking' | 'graphics';
-  architecture: ProjectArchitecture;
-  metrics: { label: string; value: string }[];
+  visualKey: ProjectVisualKey;
+  highlightNote?: string;
 }
 
-export interface Milestone {
+export interface AchievementItem {
   id: string;
-  year: string;
-  period: string;
+  index: string;
   title: string;
-  organization: string;
-  badge?: string;
-  description: string;
-  achievements: string[];
-  skillsApplied: string[];
+  subtitle: string;
+  yearOrScope: string;
+  detail: string;
 }
 
-
-export interface SkillCategory {
+export interface SkillPillar {
   id: string;
-  name: string;
-  iconName: string;
-  skills: {
-    name: string;
-    proficiency: number;
-    experience: string;
-    description: string;
-  }[];
+  index: string;
+  title: string;
+  tagline: string;
+  description: string;
+  items: string[];
 }

@@ -1,6 +1,6 @@
 import React from 'react';
-import { ArrowUp, Heart, Terminal } from 'lucide-react';
-import { PERSONAL_INFO } from '../data/portfolioData';
+import { ArrowUp } from 'lucide-react';
+import { PROFILE } from '../data/portfolioData';
 
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
@@ -8,34 +8,28 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="border-t border-[#E2DDD4] bg-[#FAF7F2] py-12 px-6 sm:px-8">
-      <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-xs font-mono text-[#64748B]">
-        {/* Left side: Brand identity & institution */}
-        <div className="flex flex-col sm:flex-row items-center sm:items-start gap-2 sm:gap-4 text-center sm:text-left">
-          <span className="font-serif font-medium text-[#0F172A] text-sm">
-            {PERSONAL_INFO.name}
+    <footer className="border-t border-[#F0E2CC] bg-[#FFF5E1]/45 backdrop-blur-lg py-10 px-6 sm:px-8">
+      <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#4A3F42]">
+        <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 text-center sm:text-left">
+          <span className="font-serif text-lg font-semibold text-[#1E0A0E]">
+            {PROFILE.name}
           </span>
-          <span className="hidden sm:inline">·</span>
-          <span>B.Tech AI & Data Science · REVA University</span>
-          <span className="hidden sm:inline">·</span>
-          <span>Bangalore, India</span>
+          <span aria-hidden="true">·</span>
+          <span>B.Tech AIML</span>
+          <span aria-hidden="true">·</span>
+          <span>REVA University</span>
+          <span aria-hidden="true">·</span>
+          <span>Bangalore</span>
         </div>
 
-        {/* Right side: Back to top button & architectural status */}
-        <div className="flex items-center gap-6">
-          <span className="text-[11px] text-[#8A9A86]">
-            LAT 12.9716° N · LON 77.5946° E
-          </span>
-
-          <button
-            onClick={scrollToTop}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F4F1EA] border border-[#E2DDD4] text-[#1E293B] hover:text-[#0F172A] hover:bg-[#E9E6DF] transition-colors cursor-pointer"
-            aria-label="Back to Top"
-          >
-            <span>Top</span>
-            <ArrowUp className="w-3.5 h-3.5" />
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={scrollToTop}
+          className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white border border-[#F0E2CC] hover:border-[#6B1426] hover:bg-[#FCECEE] text-[#1E0A0E] font-semibold transition-all cursor-pointer shadow-xs"
+        >
+          <span>Back to Top</span>
+          <ArrowUp className="w-3.5 h-3.5 text-[#6B1426]" />
+        </button>
       </div>
     </footer>
   );
