@@ -31,52 +31,45 @@ export const HeroAbout: React.FC = () => {
       id="about"
       className="relative pt-12 pb-20 md:pt-16 md:pb-24 px-6 sm:px-8 max-w-6xl mx-auto"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-        {/* Left Column: Bright Cream & Rich Burgundy Accented Glass Portrait Card */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        {/* Left Column: Compact Editorial Portrait Card */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          className="lg:col-span-5 flex"
+          className="lg:col-span-4 flex flex-col items-center lg:items-start self-start w-full"
         >
-          <div className="relative w-full rounded-3xl cream-glass border border-[#F0E2CC] p-4 sm:p-5 shadow-cream flex flex-col justify-between">
+          <div className="relative w-full max-w-[260px] sm:max-w-[280px] rounded-3xl cream-glass border border-[#F0E2CC] p-4 shadow-cream flex flex-col">
             {/* Floating Degree Badge */}
             <motion.div
               animate={{ y: [0, -4, 0] }}
               transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute -top-3.5 left-5 z-20 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FFFDF7]/95 backdrop-blur-md border border-[#F0E2CC] shadow-[0_6px_18px_rgba(107,20,38,0.12)] text-xs font-semibold text-[#6B1426]"
+              className="absolute -top-3.5 left-4 z-20 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFFDF7]/95 backdrop-blur-md border border-[#F0E2CC] shadow-[0_6px_18px_rgba(107,20,38,0.12)] text-[11px] font-semibold text-[#6B1426]"
             >
               <GraduationCap className="w-3.5 h-3.5 text-[#6B1426]" />
               <span>B.Tech AIML · {PROFILE.tenure}</span>
             </motion.div>
 
-            {/* Portrait Container with Clean Monogram Fallback */}
-            <div className="relative w-full flex-1 min-h-[340px] sm:min-h-[390px] mt-2 rounded-2xl overflow-hidden bg-gradient-to-br from-[#FFFDF7] via-[#FFF5E1] to-[#FCECEE] border border-[#F0E2CC]">
+            {/* Compact Portrait Container with Clean Monogram Fallback */}
+            <div className="relative w-44 h-44 sm:w-52 sm:h-52 mx-auto mt-3 rounded-2xl overflow-hidden bg-gradient-to-br from-[#FFFDF7] via-[#FFF5E1] to-[#FCECEE] border border-[#F0E2CC]">
               {!portraitFailed ? (
                 <img
                   src={PROFILE.portraitPath}
                   alt="Portrait of Rachana H T"
                   onError={() => setPortraitFailed(true)}
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover object-center"
+                  className="w-full h-full object-cover object-top"
                 />
               ) : (
-                <div className="w-full h-full min-h-[360px] flex flex-col items-center justify-center p-8 text-center relative">
-                  <div className="absolute inset-6 rounded-2xl border border-[#6B1426]/15 pointer-events-none" />
-                  <div className="w-28 h-28 rounded-full bg-white border-2 border-[#6B1426]/45 flex items-center justify-center shadow-[0_10px_28px_rgba(107,20,38,0.12)] mb-5">
-                    <span className="font-signature text-4xl font-semibold tracking-tight text-[#6B1426]">
+                <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center">
+                  <div className="w-16 h-16 rounded-full bg-white border-2 border-[#6B1426]/45 flex items-center justify-center shadow-[0_8px_20px_rgba(107,20,38,0.12)] mb-2">
+                    <span className="font-signature text-2xl font-semibold tracking-tight text-[#6B1426]">
                       RHT
                     </span>
                   </div>
-                  <p className="font-signature text-3xl font-semibold text-[#6B1426]">
+                  <p className="font-signature text-lg font-semibold text-[#6B1426] leading-tight">
                     {PROFILE.name}
                   </p>
-                  <p className="text-xs text-[#4A3F42] mt-1.5 max-w-[230px] leading-relaxed">
-                    {PROFILE.degree} · REVA University
-                  </p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#F0E2CC] text-[11px] font-semibold text-[#6B1426]">
-                    Bangalore, India
-                  </span>
                 </div>
               )}
 
@@ -84,17 +77,17 @@ export const HeroAbout: React.FC = () => {
               <motion.div
                 animate={{ y: [0, 4, 0] }}
                 transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute bottom-3.5 right-3.5 z-20 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FFFDF7]/95 backdrop-blur-md border border-[#F0E2CC] shadow-[0_6px_18px_rgba(107,20,38,0.14)] text-xs font-semibold text-[#1E0A0E]"
+                className="absolute bottom-2.5 right-2.5 z-20 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFFDF7]/95 backdrop-blur-md border border-[#F0E2CC] shadow-[0_6px_18px_rgba(107,20,38,0.14)] text-[11px] font-semibold text-[#1E0A0E]"
               >
-                <Award className="w-3.5 h-3.5 text-[#6B1426]" />
+                <Award className="w-3 h-3 text-[#6B1426]" />
                 <span className="tabular-nums">{PROFILE.sgpa}</span>
               </motion.div>
             </div>
 
             {/* Bottom Institution Strip */}
-            <div className="pt-4 mt-4 border-t border-[#F0E2CC] flex flex-wrap items-center justify-between gap-2 text-xs text-[#4A3F42]">
-              <span className="inline-flex items-center gap-1.5 font-semibold text-[#1E0A0E]">
-                <MapPin className="w-3.5 h-3.5 text-[#6B1426]" />
+            <div className="pt-3 mt-3 border-t border-[#F0E2CC] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#4A3F42]">
+              <span className="inline-flex items-center gap-1 font-semibold text-[#1E0A0E]">
+                <MapPin className="w-3 h-3 text-[#6B1426]" />
                 <span>{PROFILE.college}</span>
               </span>
               <span className="text-[#6B1426] font-semibold">AI & Full-Stack</span>
@@ -107,7 +100,7 @@ export const HeroAbout: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-          className="lg:col-span-7 flex flex-col justify-between py-1"
+          className="lg:col-span-8 flex flex-col justify-between py-1"
         >
           <div>
             {/* Kicker */}
