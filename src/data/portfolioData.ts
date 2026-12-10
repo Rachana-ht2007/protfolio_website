@@ -1,4 +1,9 @@
 import { AchievementItem, ProjectItem, SkillPillar } from '../types';
+import satqueryMockup from '../assets/images/satquery_ai_mockup_1793342092058.jpg';
+import assignmentMockup from '../assets/images/assignment_system_mockup_1793342093357.jpg';
+import bookingMockup from '../assets/images/booking_platform_mockup_1793342093743.jpg';
+import bmwMockup from '../assets/images/bmw_showcase_mockup_1793342093743.jpg';
+import graphicsMockup from '../assets/images/graphics_editor_mockup_1793342096031.jpg';
 
 export const PROFILE = {
   name: 'Rachana H T',
@@ -76,6 +81,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     githubUrl: 'https://github.com/Rachana-ht2007',
     liveUrl: 'https://rachana-ht2007.github.io/SatQuery-AI/',
+    image: satqueryMockup,
     visualKey: 'satquery-ai',
   },
   {
@@ -96,6 +102,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     githubUrl: 'https://github.com/Rachana-ht2007',
     liveUrl: 'https://assignment-submission-system-ten.vercel.app',
+    image: assignmentMockup,
     visualKey: 'assignment-system',
   },
   {
@@ -134,6 +141,7 @@ export const PROJECTS: ProjectItem[] = [
       'Render crisp match-pass summaries across desktop and mobile viewports.',
     ],
     githubUrl: 'https://github.com/Rachana-ht2007',
+    image: bookingMockup,
     visualKey: 'ipl-booking',
   },
   {
@@ -154,6 +162,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     githubUrl: 'https://github.com/Rachana-ht2007',
     liveUrl: 'https://rachana-ht2007.github.io/movie_booking/',
+    image: bookingMockup,
     visualKey: 'movie-booking',
   },
   {
@@ -174,6 +183,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     githubUrl: 'https://github.com/Rachana-ht2007',
     liveUrl: 'https://rachana-ht2007.github.io/Bmw-aesthetic/',
+    image: bmwMockup,
     visualKey: 'bmw-showcase',
   },
   {
@@ -213,6 +223,7 @@ export const PROJECTS: ProjectItem[] = [
       'Drive interactive canvas edits and buffer rendering through a clean menu-driven CLI loop in pure C.',
     ],
     githubUrl: 'https://github.com/Rachana-ht2007/2D-Graphics-Editor',
+    image: graphicsMockup,
     visualKey: 'graphics-editor-c',
   },
 ];
