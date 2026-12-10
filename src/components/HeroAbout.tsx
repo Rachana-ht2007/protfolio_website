@@ -32,14 +32,14 @@ export const HeroAbout: React.FC = () => {
       className="relative pt-12 pb-20 md:pt-16 md:pb-24 px-6 sm:px-8 max-w-6xl mx-auto"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-        {/* Left Column: Compact Editorial Portrait Card */}
+        {/* Left Column: Medium-Compact Portrait Card with Short Bio Below */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
           className="lg:col-span-4 flex flex-col items-center lg:items-start self-start w-full"
         >
-          <div className="relative w-full max-w-[260px] sm:max-w-[280px] rounded-3xl cream-glass border border-[#F0E2CC] p-4 shadow-cream flex flex-col">
+          <div className="relative w-full max-w-[300px] sm:max-w-[320px] rounded-3xl cream-glass border border-[#F0E2CC] p-4 sm:p-5 shadow-cream flex flex-col">
             {/* Floating Degree Badge */}
             <motion.div
               animate={{ y: [0, -4, 0] }}
@@ -50,8 +50,8 @@ export const HeroAbout: React.FC = () => {
               <span>B.Tech AIML · {PROFILE.tenure}</span>
             </motion.div>
 
-            {/* Compact Portrait Container with Clean Monogram Fallback */}
-            <div className="relative w-44 h-44 sm:w-52 sm:h-52 mx-auto mt-3 rounded-2xl overflow-hidden bg-gradient-to-br from-[#FFFDF7] via-[#FFF5E1] to-[#FCECEE] border border-[#F0E2CC]">
+            {/* Balanced Medium-Small Portrait Frame */}
+            <div className="relative w-56 h-56 sm:w-64 sm:h-64 mx-auto mt-3 rounded-2xl overflow-hidden bg-gradient-to-br from-[#FFFDF7] via-[#FFF5E1] to-[#FCECEE] border border-[#F0E2CC]">
               {!portraitFailed ? (
                 <img
                   src={PROFILE.portraitPath}
@@ -82,6 +82,16 @@ export const HeroAbout: React.FC = () => {
                 <Award className="w-3 h-3 text-[#6B1426]" />
                 <span className="tabular-nums">{PROFILE.sgpa}</span>
               </motion.div>
+            </div>
+
+            {/* Short Personal Note Right Below the Photo */}
+            <div className="mt-4 pt-3.5 border-t border-[#F0E2CC] text-left">
+              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#6B1426] mb-1">
+                A Little About Me
+              </p>
+              <p className="text-xs sm:text-[13px] text-[#4A3F42] leading-relaxed">
+                AIML student at REVA University exploring retrieval-augmented AI, full-stack web apps, and clean problem-solving in C and Python.
+              </p>
             </div>
 
             {/* Bottom Institution Strip */}
@@ -198,37 +208,4 @@ export const HeroAbout: React.FC = () => {
             </div>
 
             {/* One-Click Copyable Email */}
-            <div className="inline-flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-2xl cream-glass border border-[#F0E2CC] shadow-cream w-full sm:w-auto">
-              <a
-                href={`mailto:${PROFILE.email}`}
-                className="inline-flex items-center gap-2.5 text-sm font-semibold text-[#1E0A0E] hover:text-[#6B1426] transition-colors min-w-0"
-              >
-                <Mail className="w-4 h-4 text-[#6B1426] shrink-0" />
-                <span className="truncate">{PROFILE.email}</span>
-              </a>
-
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FFFDF7] border border-[#F0E2CC] hover:border-[#6B1426] hover:bg-[#FCECEE] text-xs font-semibold text-[#6B1426] transition-colors cursor-pointer shrink-0"
-                aria-label="Copy email address"
-              >
-                {copiedEmail ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-[#6B1426]" />
-                    <span>Copied!</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5" />
-                    <span>Copy Email</span>
-                  </>
-                )}
-              </button>
-            </div>
-          </div>
-        </motion.div>
-      </div>
-    </section>
-  );
-};
+            <div className="inline-flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-2xl cream-glass border border-[#F0E2
