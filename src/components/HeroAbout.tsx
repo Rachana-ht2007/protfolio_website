@@ -208,4 +208,37 @@ export const HeroAbout: React.FC = () => {
             </div>
 
             {/* One-Click Copyable Email */}
-            <div className="inline-flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-2xl cream-glass border border-[#F0E2
+            <div className="inline-flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-2xl cream-glass border border-[#F0E2CC] shadow-cream w-full sm:w-auto">
+              <a
+                href={`mailto:${PROFILE.email}`}
+                className="inline-flex items-center gap-2.5 text-sm font-semibold text-[#1E0A0E] hover:text-[#6B1426] transition-colors min-w-0"
+              >
+                <Mail className="w-4 h-4 text-[#6B1426] shrink-0" />
+                <span className="truncate">{PROFILE.email}</span>
+              </a>
+
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FFFDF7] border border-[#F0E2CC] hover:border-[#6B1426] hover:bg-[#FCECEE] text-xs font-semibold text-[#6B1426] transition-colors cursor-pointer shrink-0"
+                aria-label="Copy email address"
+              >
+                {copiedEmail ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-[#6B1426]" />
+                    <span>Copied!</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5" />
+                    <span>Copy Email</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+};
